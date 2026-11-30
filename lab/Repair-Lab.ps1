@@ -1,7 +1,7 @@
 #Requires -RunAsAdministrator
 <#
 .SYNOPSIS
-    LAB ONLY: repairs MI-2026-001 on DC01 (removes filler, starts AD DS/DNS, fixes NTP).
+    LAB ONLY: repairs MI-2026-001 on NW-DC01 (removes filler, starts AD DS/DNS, fixes NTP).
 
 .EXAMPLE
     .\Repair-Lab.ps1
@@ -9,7 +9,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string[]]$NtpServers = @('0.de.pool.ntp.org', '1.de.pool.ntp.org'),
-    [string]$LabDomain = 'corp.nordlicht.internal'
+    [string]$LabDomain = 'corp.northwind.internal'
 )
 
 $ErrorActionPreference = 'Stop'

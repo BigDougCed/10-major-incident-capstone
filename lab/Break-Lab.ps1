@@ -1,14 +1,14 @@
 #Requires -RunAsAdministrator
 <#
 .SYNOPSIS
-    LAB ONLY: reproduces major incident MI-2026-001 on DC01 (disk full + clock skew).
+    LAB ONLY: reproduces major incident MI-2026-001 on NW-DC01 (disk full + clock skew).
 
 .DESCRIPTION
     Cause 1: fills C: with C:\Backup\filler.bin (leaves -LeaveFreeMB) and stops NTDS + DNS
              (simulates what a full disk does to AD DS, but predictably).
     Cause 2: sets the NTP source to a dead IP and moves the clock forward by -SkewMinutes.
 
-    Safety: only runs in the domain corp.nordlicht.internal, asks for confirmation (ConfirmImpact High),
+    Safety: only runs in the domain corp.northwind.internal, asks for confirmation (ConfirmImpact High),
     supports -WhatIf. Take a Hyper-V checkpoint first. Undo with Repair-Lab.ps1.
 
 .EXAMPLE
@@ -20,7 +20,7 @@ param(
     [ValidateRange(100, 2048)][int]$LeaveFreeMB = 300,
     [ValidateRange(6, 30)][int]$SkewMinutes = 7,
     [string]$DeadNtpServer = '10.10.10.254',
-    [string]$LabDomain = 'corp.nordlicht.internal'
+    [string]$LabDomain = 'corp.northwind.internal'
 )
 
 $ErrorActionPreference = 'Stop'

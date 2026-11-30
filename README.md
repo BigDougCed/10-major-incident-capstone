@@ -13,9 +13,9 @@ This project brings everything together: AD and DNS ([01](https://github.com/Big
 | **ID** | MI-2026-001 (parent ticket INC-1030, 23 linked tickets) |
 | **Date** | Monday 2026-11-23, 07:05–08:52 (impact 1 h 47 min) |
 | **Priority** | P1: majority of staff unable to access files and, partly, to sign in |
-| **Impact** | 19 of 25 users; file shares, printing via DC01, new logons. M365 (mail, Teams) unaffected |
-| **Cause 1** | DC01 system drive full: nightly backup was temporarily redirected to `C:\Backup` (undocumented change) → AD DS and DNS stopped working correctly |
-| **Cause 2** | DC01 clock 7 min fast: NTP source pointed to a decommissioned device; drift crossed the 5-minute **Kerberos** limit over the weekend → laptops with correct time were rejected |
+| **Impact** | 19 of 25 users; file shares, printing via NW-DC01, new logons. M365 (mail, Teams) unaffected |
+| **Cause 1** | NW-DC01 system drive full: nightly backup was temporarily redirected to `C:\Backup` (undocumented change) → AD DS and DNS stopped working correctly |
+| **Cause 2** | NW-DC01 clock 7 min fast: NTP source pointed to a decommissioned device; drift crossed the 5-minute **Kerberos** limit over the weekend → laptops with correct time were rejected |
 | **Resolution** | Freed disk space, restarted AD DS/DNS; configured external NTP on the PDC emulator, resynced time |
 | **Follow-up** | 9 corrective/preventive actions, see the [post-incident review](docs/05-post-incident-review.md) |
 
@@ -57,7 +57,7 @@ flowchart LR
 
 ## Lab evidence
 - [ ] Uptime Kuma: LDAP/DNS down, then recovered → `screenshots/kuma-outage.png`
-- [ ] DC01 disk full (Explorer / `Get-PSDrive C`) → `screenshots/disk-full.png`
+- [ ] NW-DC01 disk full (Explorer / `Get-PSDrive C`) → `screenshots/disk-full.png`
 - [ ] Event 4 (KRB_AP_ERR_SKEW) on a client → `screenshots/kerberos-skew.png`
 - [ ] `w32tm /stripchart` showing the offset, then 0 after the fix → `screenshots/w32tm.png`
 - [ ] Zammad parent ticket with linked child tickets → `screenshots/zammad-parent.png`

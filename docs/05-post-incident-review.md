@@ -5,8 +5,8 @@
 
 ## Root cause analysis: 5 whys
 
-### Cause 1: DC01 system drive full
-1. **Why did shares and logons fail?** AD DS and DNS on DC01 stopped working correctly.
+### Cause 1: NW-DC01 system drive full
+1. **Why did shares and logons fail?** AD DS and DNS on NW-DC01 stopped working correctly.
 2. **Why?** The C: drive had no free space left.
 3. **Why?** Windows Server Backup wrote 41 GB to `C:\Backup`.
 4. **Why?** On Thursday the backup target was changed from E: (full) to C: as a temporary workaround.
@@ -16,8 +16,8 @@
 
 ### Cause 2: Kerberos clock skew
 1. **Why couldn't laptops sign in after the fix?** Kerberos rejected them (KRB_AP_ERR_SKEW).
-2. **Why?** DC01's clock was 7 min ahead; the limit is 5 min.
-3. **Why?** DC01 had no working time source and ran on its own clock.
+2. **Why?** NW-DC01's clock was 7 min ahead; the limit is 5 min.
+3. **Why?** NW-DC01 had no working time source and ran on its own clock.
 4. **Why?** Its NTP server was the old router, decommissioned in October.
 5. **Why wasn't that caught?** The router replacement checklist didn't include "services provided by the old device", and time offset wasn't monitored.
 
@@ -31,7 +31,7 @@ Alerts went out at 06:10 by **e-mail only** to a shared mailbox nobody reads bef
 - Clear roles: incident manager vs. technical lead; the TL could work without interruptions
 - Regular updates, and updating the phone message reduced calls noticeably
 - The backup data was **kept** (copied to NAS) instead of deleted under pressure
-- M365 being independent of DC01 meant e-mail and Teams worked: communication was possible
+- M365 being independent of NW-DC01 meant e-mail and Teams worked: communication was possible
 
 ## What went badly
 - 68 minutes from first alert to a human noticing
@@ -41,14 +41,14 @@ Alerts went out at 06:10 by **e-mail only** to a shared mailbox nobody reads bef
 ## Action plan (CAPA)
 | # | Action | Type | Owner | Due | Status |
 |---|---|---|---|---|---|
-| 1 | Disk space monitor on DC01 (warn < 15 %, critical < 5 %), e.g. Uptime Kuma push from a scheduled PowerShell check / Checkmk agent | Detect | Sysadmin | 2026-11-27 | ☐ |
+| 1 | Disk space monitor on NW-DC01 (warn < 15 %, critical < 5 %), e.g. Uptime Kuma push from a scheduled PowerShell check / Checkmk agent | Detect | Sysadmin | 2026-11-27 | ☐ |
 | 2 | Critical alerts to Teams channel + SMS/push to on-call phone, not e-mail only | Detect | IT lead | 2026-11-30 | ☐ |
 | 3 | Time offset monitor (`w32tm /stripchart` against pool.ntp.org, alert > 60 s) | Detect | Sysadmin | 2026-11-27 | ☐ |
 | 4 | Lightweight change process: every infrastructure change needs a Zammad change ticket (what, why, rollback, until when) | Prevent | IT lead | 2026-12-04 | ☐ |
 | 5 | Backup disk E: extended + capacity check in the weekly report; backup target change is now a change ticket | Prevent | Sysadmin | ✅ 2026-11-23 | ✅ |
 | 6 | PDC emulator syncs from external NTP (done), documented in the AD runbook | Prevent | Sysadmin | ✅ 2026-11-23 | ✅ |
 | 7 | Decommissioning checklist: "Which services does this device provide? (DHCP, DNS, NTP, SNMP, syslog…)" | Prevent | IT lead | 2026-12-04 | ☐ |
-| 8 | Second DC (DC02) for AD/DNS redundancy; move print server off the DC | Resilience | IT lead (budget) | Q1 2027 | ☐ |
+| 8 | Second DC (NW-DC02) for AD/DNS redundancy; move print server off the DC | Resilience | IT lead (budget) | Q1 2027 | ☐ |
 | 9 | Service desk: major incident checklist + status update templates in Zammad (done) | Respond | Service desk | ✅ 2026-11-25 | ✅ |
 
 ## Lessons for my own practice

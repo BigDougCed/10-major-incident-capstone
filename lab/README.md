@@ -1,17 +1,17 @@
 # Lab exercise: reproduce MI-2026-001
 
-⚠️ **Lab only.** These scripts deliberately break a domain controller. They refuse to run unless the domain is `corp.nordlicht.internal`, and they ask for confirmation. **Take a Hyper-V checkpoint first:**
+⚠️ **Lab only.** These scripts deliberately break a domain controller. They refuse to run unless the domain is `corp.northwind.internal`, and they ask for confirmation. **Take a Hyper-V checkpoint first:**
 ```powershell
-Checkpoint-VM -Name DC01 -SnapshotName 'before MI-2026-001 exercise'
+Checkpoint-VM -Name NW-DC01 -SnapshotName 'before MI-2026-001 exercise'
 ```
 
 ## Setup (on the Hyper-V host)
-DC01 must not get its time from the host, otherwise Hyper-V would correct the clock:
+NW-DC01 must not get its time from the host, otherwise Hyper-V would correct the clock:
 ```powershell
-Disable-VMIntegrationService -VMName DC01 -Name 'Time Synchronization'
+Disable-VMIntegrationService -VMName NW-DC01 -Name 'Time Synchronization'
 ```
 
-## 1. Break (on DC01, elevated PowerShell)
+## 1. Break (on NW-DC01, elevated PowerShell)
 ```powershell
 .\Break-Lab.ps1 -WhatIf     # preview
 .\Break-Lab.ps1
