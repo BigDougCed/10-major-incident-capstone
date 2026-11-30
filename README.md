@@ -2,6 +2,10 @@
 
 <p align="center"><a href="https://github.com/BigDougCed/10-major-incident-capstone/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/10-major-incident-capstone/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/ITIL_4-4B2C83?style=flat-square" alt="ITIL 4"> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Kerberos_/_NTP-6E4C9E?style=flat-square" alt="Kerberos / NTP"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"> <img src="https://img.shields.io/badge/Deutsch-000000?style=flat-square" alt="Deutsch"> <img src="https://img.shields.io/badge/English-012169?style=flat-square" alt="English"></p>
 
+> [!IMPORTANT]
+> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
+> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
+
 > [!NOTE]
 > **Kurzfassung (DE):** Abschlussprojekt: eine **schwere Störung (P1)** mit **zwei unabhängigen Ursachen** in der Lab-Umgebung, durchgespielt von der ersten Meldung bis zur Ursachenanalyse. Montag, 07:05 Uhr: Niemand kann Netzlaufwerke öffnen, viele können sich nicht anmelden. Ursache 1: Die Systemplatte des Domänencontrollers ist voll (fehlgeleitete Sicherung). Ursache 2, erst nach der ersten Lösung sichtbar: eine **Zeitabweichung > 5 Minuten** bricht die Kerberos-Anmeldung. Dokumentiert: Zeitleiste, Statusmeldungen an alle Mitarbeitenden (DE/EN), technisches Protokoll, **Post-Incident-Review** mit 5-Why-Analyse und Maßnahmenplan. Inklusive Skripten, um die Störung im Lab nachzustellen.
 
